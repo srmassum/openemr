@@ -98,10 +98,13 @@ class TokenSearchField extends BasicSearchField
         return parent::setValues($convertedFields);
     }
 
-    private function createTokenSearchValue($value): \OpenEMR\Services\Search\TokenSearchValue
+    private function createTokenSearchValue(mixed $value): \OpenEMR\Services\Search\TokenSearchValue
     {
+        if (is_int($value)) {
+            $value = (string)$value;
+        }
         if (!is_string($value)) {
-            throw new \InvalidArgumentException("Token value must be a valid string");
+            throw new \InvalidArgumentException("Token value must be a valid string or integer");
         }
 
         return TokenSearchValue::buildFromFHIRString($value, $this->isUUID);

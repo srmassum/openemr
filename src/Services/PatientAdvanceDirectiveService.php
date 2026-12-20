@@ -228,7 +228,7 @@ class PatientAdvanceDirectiveService extends BaseService
     public function getAdvanceDirectiveDocuments($pid, $documentTypes = null): array
     {
         $searchParms = [
-            'pid' => new TokenSearchField('pid', (string)$pid)
+            'pid' => new TokenSearchField('pid', $pid)
             ,'document_type' => new TokenSearchField('document_type', $documentTypes ?? [])
         ];
         $result = $this->search($searchParms);

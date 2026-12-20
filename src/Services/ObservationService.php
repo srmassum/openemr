@@ -272,7 +272,7 @@ class ObservationService extends BaseService
         foreach ($records as $index => $result) {
             $recordIndex[$result['id']] = $index;
             if (empty($result['parent_observation_id'])) {
-                $topLevelIds[] = (string)$result['id'];
+                $topLevelIds[] = $result['id'];
             }
         }
         // this search has no top level observations so just return what we found
