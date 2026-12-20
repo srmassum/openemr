@@ -95,8 +95,7 @@ class PatientIssuesService extends BaseService
         $isActive = new CompositeSearchField('active_issues', [], false);
         $isActive->addChild($notEnded);
         $isActive->addChild($futureEndDate);
-        // values are string for TokenSearchField
-        $patientByPid = new TokenSearchField('pid', [(string)$pid]);
+        $patientByPid = new TokenSearchField('pid', [$pid]);
         return $this->search(['active_issues' => $isActive, 'pid' => $patientByPid]);
     }
 
