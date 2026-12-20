@@ -181,4 +181,52 @@ final class TokenSearchValueTest extends TestCase
         $token = new TokenSearchValue('active');
         $this->assertSame('active', $token->getHumanReadableCode());
     }
+
+    // =========================================================================
+    // TokenSearchField integer values
+    // =========================================================================
+
+    /**
+     * @return array<string, array{int, string}>
+     * @codeCoverageIgnore Data providers run before coverage instrumentation starts.
+     */
+    public static function integerValueProvider(): array
+    {
+        return [
+            'positive integer' => [3, '3'],
+            'zero' => [0, '0'],
+            'negative integer' => [-3, '-3'],
+        ];
+    }
+
+    #[DataProvider('integerValueProvider')]
+    public function testTokenSearchFieldAcceptsIntegerValues(int $value, string $expectedCode): void
+    {
+        $token = (new TokenSearchField('code', [$value]))->getValues()[0];
+        $this->assertInstanceOf(TokenSearchValue::class, $token);
+        $this->assertNull($token->getSystem());
+        $this->assertSame($expectedCode, $token->getCode());
+    }
+
+    /**
+     * @return array<string, array{mixed}>
+     * @codeCoverageIgnore Data providers run before coverage instrumentation starts.
+     */
+    public static function invalidValueProvider(): array
+    {
+        return [
+            'null' => [null],
+            'float' => [3.5],
+            'array' => [['3']],
+            'boolean' => [true],
+        ];
+    }
+
+    #[DataProvider('invalidValueProvider')]
+    public function testTokenSearchFieldRejectsNonStringNonIntegerValues(mixed $value): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Token value must be a valid string or integer');
+        new TokenSearchField('code', [$value]);
+    }
 }
